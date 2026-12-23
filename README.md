@@ -17,10 +17,12 @@
 
 喜欢清新自然，又可爱的事物。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tags-dark.svg" />
-  <img src="./assets/tags-light.svg" alt="智能硬件 · 实时系统 · 深度视觉 · 端侧 AI" />
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tags-dark.svg" />
+    <img src="./assets/tags-light.svg" alt="智能硬件 · 实时系统 · 深度视觉 · 端侧 AI" />
+  </picture>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-works-dark.webp" />

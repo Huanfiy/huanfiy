@@ -93,10 +93,10 @@ _ICONS = {"quill": _icon_quill, "grimoire": _icon_grimoire,
 # ============================================================== 章节标题 ==
 
 def section_header(zh, en, icon, theme):
-    """透明底章节标题：上方留白做节间距，图标 + 中文 + 英文小字 + 渐隐线。"""
-    W, H = 1000, 84
+    """透明底章节标题：紧凑节间距，图标 + 中文 + 英文小字 + 渐隐线。"""
+    W, H = 1000, 58
     t = THEME_INK[theme]
-    y0 = 34  # 内容顶
+    y0 = 12  # 内容顶
     body = [_ICONS[icon](8, y0 - 6, t["ink"])]
     tx = 56
     body.append(A.text(tx, y0 + 24, zh, 32, color=t["ink"], weight="bold",
