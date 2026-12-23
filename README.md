@@ -11,46 +11,52 @@
   <img src="./assets/playback/h-about-light.webp" width="100%" alt="关于我 · About" />
 </picture>
 
-<!-- 素材位：由 huanfly.com/gh/keyart 提供，未放图时显示星轨魔导书原创插画 -->
-<img align="right" width="220" src="https://huanfly.com/gh/keyart/playback?v=2" alt="" />
+嵌入式系统工程师，做智能硬件、深度视觉与端侧 AI，也顺手造自己用得上的软硬件工具。
 
-个人开发者，AI 技术狂热研究中。
-
-当下的开发理念：简洁、优雅，做减法。
+开发理念：简洁、优雅，做减法。
 
 喜欢清新自然，又可爱的事物。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tags-dark.svg" />
-  <img src="./assets/tags-light.svg" alt="嵌入式 · Linux · 输入法 · AI 工具链" />
+  <img src="./assets/tags-light.svg" alt="智能硬件 · 实时系统 · 深度视觉 · 端侧 AI" />
 </picture>
-
-<br clear="both" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-stack-dark.webp" />
-  <img src="./assets/playback/h-stack-light.webp" width="100%" alt="技术栈 · Tech Stack" />
-</picture>
-
-<img src="./assets/playback/stack-panel.webp" width="100%" alt="技术栈：嵌入式（C / C++ / STM32 / ESP32 / RTOS / USB）· 系统与工具（Linux / zsh / Git / CMake / Docker / Neovim）· 语言与折腾（Python / Lua / Shell / Rime / FunASR / AI CLI）" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-works-dark.webp" />
-  <img src="./assets/playback/h-works-light.webp" width="100%" alt="精选作品 · Selected Works" />
+  <img src="./assets/playback/h-works-light.webp" width="100%" alt="精选造物 · Selected Works" />
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Huanfiy/ai-usage"><img src="./assets/playback/card-ai-usage.webp" width="32%" alt="ai-usage：AI 用量监控平台，Rust，简洁高性能，看板 + 采集端" /></a>
-  <a href="https://github.com/Huanfiy/ai-link"><img src="./assets/playback/card-ai-link.webp" width="32%" alt="ai-link：开源 USB 多功能调试工具，双路串口 / SWD 调试 / 8 路 GPIO" /></a>
-  <a href="https://github.com/Huanfiy/oh-my-terminal"><img src="./assets/playback/card-oh-my-terminal.webp" width="32%" alt="oh-my-terminal：优雅的终端套件配置，zsh / tmux / p10k" /></a>
+  <a href="https://github.com/Huanfiy/ailink"><img src="./assets/playback/card-ailink.webp" width="32%" alt="ailink：实现 AI 自动化开发全闭环" /></a>
+  <a href="https://huanfly.com/blog.html#post=posts%2Faime_offline_ime.md"><img src="./assets/playback/card-aime.webp" width="32%" alt="Aime：离线中文输入法，即时解码与本地模型异步重排。查看架构和交互演示" /></a>
+  <a href="https://github.com/Huanfiy/ai-usage"><img src="./assets/playback/card-ai-usage.webp" width="32%" alt="ai-usage：一处看清多台机器的 AI 用量，本地采集、估算费用、不传对话" /></a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-stats-dark.webp" />
-  <img src="./assets/playback/h-stats-light.webp" width="100%" alt="冒险者档案 · Adventurer Profile" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-notes-dark.webp" />
+  <img src="./assets/playback/h-notes-light.webp" width="100%" alt="技术探索 · Field Notes" />
 </picture>
 
-<img src="https://huanfly.com/gh/stats-lite.svg" width="100%" alt="GitHub 实时统计：公开仓库、获星、关注者、冒险年数与语言构成" />
+<p>
+  <a href="https://huanfly.com/blog.html#post=posts%2Fitof_ranging.md"><img src="./assets/note-itof.svg" width="100%" alt="深度视觉 · iToF 测距原理：从相位差到深度图 — 回波相移、四相位 I/Q 解调与双频解缠交互演示" /></a><br />
+  <a href="https://huanfly.com/blog.html#post=posts%2Fdepth_small_cluster_filter.md"><img src="./assets/note-cluster.svg" width="100%" alt="视觉算法 · 深度图孤立小簇去除：膨胀分组 + 连通域计数 — 膨胀与原始像素计数解耦交互演示" /></a><br />
+  <a href="https://huanfly.com/blog.html#post=posts%2Fble_cert_identity_boundary.md"><img src="./assets/note-x509.svg" width="100%" alt="工程决策 · 认证边界的减法：当 X.509 重名撞上嵌入式身份模型 — 离线 BLE 三层证书机理与不改固件取舍" /></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-stack-dark.webp" />
+  <img src="./assets/playback/h-stack-light.webp" width="100%" alt="能力图谱 · Engineering Map" />
+</picture>
+
+<img src="./assets/playback/stack-panel.webp" width="100%" alt="硬件与实时系统：C/C++、MCU + SoC、RTOS、USB、KiCad；系统与视觉感知：Embedded Linux、iToF / RGB-D、ROS 2、异构计算；端侧智能：llama.cpp、ONNX Runtime、离线语音、回归评测；工程与工具：Rust、Python、AI Agent、HIL 验证、Docker" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/playback/h-stats-dark.webp" />
+  <img src="./assets/playback/h-stats-light.webp" width="100%" alt="冒险档案 · Adventure Profile" />
+</picture>
+
+<img src="https://huanfly.com/gh/stats-lite.svg" width="100%" alt="GitHub 实时统计：公开仓库、获星、关注者与冒险年数" />
 
 <br />
 

@@ -50,52 +50,79 @@ LANG_FALLBACK_COLOR = "#9a8f7d"
 # ------------------------------------------------------------------- hero --
 HERO_TITLE = "Huanfly"
 HERO_MOTTO = "今天也要拿出真本事~"
-HERO_SUB = "Embedded · Linux · AI tooling"
+HERO_SUB = "Embedded · Depth Vision · Edge AI"
 
 # --------------------------------------------------------------- 章节标题 --
 # (slug, 中文标题, 英文小字, 图标)
 SECTIONS = [
     ("about", "关于我", "About", "quill"),
-    ("stack", "技术栈", "Tech Stack", "grimoire"),
-    ("works", "精选作品", "Selected Works", "chest"),
-    ("stats", "冒险者档案", "Adventurer Profile", "orb"),
+    ("works", "精选造物", "Selected Works", "chest"),
+    ("notes", "技术探索", "Field Notes", "compass"),
+    ("stack", "能力图谱", "Engineering Map", "grimoire"),
+    ("stats", "冒险档案", "Adventure Profile", "orb"),
 ]
 
 # --------------------------------------------------------- 关于我 · 标签条 --
-FOCUS_TAGS = ["嵌入式", "Linux", "输入法", "AI 工具链"]
+FOCUS_TAGS = ["智能硬件", "实时系统", "深度视觉", "端侧 AI"]
 
 # ------------------------------------------------------------ stack panel --
 STACK_GROUPS = [
-    ("嵌入式", "roxy", ["C", "C++", "STM32", "ESP32", "RTOS", "USB"]),
-    ("系统与工具", "grass_deep", ["Linux", "zsh", "Git", "CMake", "Docker", "Neovim"]),
-    ("语言与折腾", "gold", ["Python", "Lua", "Shell", "Rime", "FunASR", "AI CLI"]),
+    ("硬件与实时系统", "roxy", ["C/C++", "MCU + SoC", "RTOS", "USB", "KiCad"]),
+    ("系统与视觉感知", "grass_deep", ["Embedded Linux", "iToF / RGB-D", "ROS 2", "异构计算"]),
+    ("端侧智能", "gold", ["llama.cpp", "ONNX Runtime", "离线语音", "回归评测"]),
+    ("工程与工具", "lavender", ["Rust", "Python", "AI Agent", "HIL 验证", "Docker"]),
 ]
 
 # ---------------------------------------------------------------- 项目卡片 --
 PROJECT_CARDS = [
     {
-        "slug": "ai-usage",
-        "repo": "ai-usage",
-        "desc": "AI 用量监控平台",
-        "desc2": "Rust · 简洁高性能 · 看板 + 采集端",
-        "lang": "Rust",
-        "doodle": "dashboard",
-    },
-    {
-        "slug": "ai-link",
-        "repo": "ai-link",
-        "desc": "开源 USB 多功能调试工具",
-        "desc2": "双路串口 · SWD 调试 · 8 路 GPIO",
+        "slug": "ailink",
+        "name": "ailink",
+        "desc": "实现 AI 自动化开发全闭环",
         "lang": "C",
         "doodle": "usb_debugger",
+        "accent": "grass_deep",
     },
     {
-        "slug": "oh-my-terminal",
-        "repo": "oh-my-terminal",
-        "desc": "优雅的终端套件配置",
-        "desc2": "zsh · tmux · p10k · 一键部署",
-        "lang": "Shell",
-        "doodle": "terminal",
+        "slug": "aime",
+        "name": "Aime",
+        "desc": "离线输入，打字不等模型",
+        "lang": "C++",
+        "doodle": "keyboard",
+        "accent": "gold",
+    },
+    {
+        "slug": "ai-usage",
+        "name": "ai-usage",
+        "desc": "多机 AI 用量与费用看板",
+        "lang": "Rust",
+        "doodle": "dashboard",
+        "accent": "roxy",
+    },
+]
+
+# ---------------------------------------------------------------- 技术探索 --
+NOTE_CARDS = [
+    {
+        "slug": "itof",
+        "tag": "深度视觉",
+        "title": "iToF 测距：从相位差到深度图",
+        "kind": "交互图解",
+        "accent": "grass_deep",
+    },
+    {
+        "slug": "cluster",
+        "tag": "视觉算法",
+        "title": "深度图小簇去除：膨胀分组与像素计数",
+        "kind": "交互图解",
+        "accent": "roxy",
+    },
+    {
+        "slug": "x509",
+        "tag": "工程决策",
+        "title": "X.509 证书重名，为什么不改固件？",
+        "kind": "架构取舍",
+        "accent": "gold",
     },
 ]
 
@@ -109,8 +136,6 @@ STATS_LABELS = {
     "stars": "获星",
     "followers": "关注者",
     "years": "冒险年数",
-    "mana": "魔力构成",
-    "mana_sub": "Languages",
     "updated": "档案更新于",
 }
 
@@ -127,7 +152,9 @@ def charset():
         texts.append(name)
         texts += items
     for p in PROJECT_CARDS:
-        texts += [p["repo"], p["desc"], p["desc2"], p["lang"]]
+        texts += [p["name"], p["desc"], p["lang"]]
+    for n in NOTE_CARDS:
+        texts += [n["tag"], n["title"], n["kind"]]
     texts.append("「」·—。，、：；！？（）年月日时·Lv巡礼中")
     for t in texts:
         chars.update(t)

@@ -7,7 +7,7 @@
 
 | 端点 | 说明 | 缓存 |
 | --- | --- | --- |
-| `/gh/hero.webp` | 24 fps 循环横幅，按北京时间切换黎明(5-8)/白天(8-17)/黄昏(17-20)/夜晚 | 15 min |
+| `/gh/hero.webp` | 18 fps 循环横幅，按北京时间切换黎明(5-8)/白天(8-17)/黄昏(17-20)/夜晚 | 15 min |
 | `/gh/stats-lite.svg` | 实时统计、矢量文字和动画；每 30 min 刷新，失败保留旧值 | 30 min |
 | `/gh/keyart/playback` | `official/` 有图仍返回最新原图，否则播放原创魔导书动画 | 60 min |
 | `/gh/health` | 健康检查 | — |
@@ -42,14 +42,14 @@ bash server/deploy.sh
 .venv/bin/python tools/measure_profile.py --expect /hero.webp  # 加 --dark 验证深色主题
 ```
 
-性能测试使用独立 Firefox 配置，等待 13 张图全部加载，按进程树采样首屏、作品区、统计/页脚。100% 为一个逻辑核；不要把这项读数与整机百分比混用。
+性能测试使用独立 Firefox 配置，按本地 README 的图片数等待加载，按进程树采样首屏、作品区、统计/页脚。100% 为一个逻辑核；不要把这项读数与整机百分比混用。
 
 ## 素材位换图
 
 把图片（png/jpg/webp/gif/svg）丢进 VPS 的
 `/home/ubuntu/apps/gh-cards/official/` 即可，文件名任意，取 mtime 最新的一张；
 删掉所有图则回退到原创插画。GitHub camo 有缓存，换图后最长约 1 小时生效。
-README 里该图以 220px 宽浮动在「关于我」右侧，建议用接近正方形的图，
+README 里该图以正文宽度的 26% 浮动在「关于我」右侧，建议用接近正方形的图，
 过高会在文字下方留白。
 
 ```bash
@@ -93,10 +93,11 @@ Releases 下载，不入库）。`subset_font.py` 同时导出
 
 | 文件 | 用途 |
 | --- | --- |
-| `h-{about,stack,works,stats}-{light,dark}.svg` | 透明底章节标题，README 用 `<picture>` 按主题切换 |
+| `h-{about,works,notes,stack,stats}-{light,dark}.svg` | 透明底章节标题，README 用 `<picture>` 按主题切换 |
 | `tags-{light,dark}.svg` | 关于我下方的领域标签条 |
-| `stack-panel.svg` | 技术栈面板 |
-| `card-*.svg` | 精选作品竖版卡（320×236，三张并排各 32%） |
+| `stack-panel.svg` | 能力图谱面板 |
+| `card-*.svg` | 精选造物竖版卡（320×222，三张并排各 32%） |
+| `note-*.svg` | 技术探索通栏手绘书签条（1000×58，纯静态 SVG，无需烘焙） |
 | `footer.svg` | 页脚暮色场景 |
 | `fallback-art.svg` | 素材位回退插画（同步到服务端） |
 | `hero-fallback.svg` / `stats-sample.svg` | 动态卡的静态样张，便于本地预览 |

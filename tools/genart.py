@@ -13,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import artlib as A
 import cards
 from content import (PALETTE, SKY, THEME_INK, LANG_COLORS, SECTIONS,
-                     FOCUS_TAGS, STACK_GROUPS, PROJECT_CARDS, FOOTER_QUOTE,
-                     FOOTER_SIGN)
+                     FOCUS_TAGS, STACK_GROUPS, PROJECT_CARDS, NOTE_CARDS,
+                     FOOTER_QUOTE, FOOTER_SIGN)
 
 OUT = Path(__file__).parent.parent / "assets"
 FONT_M = ""
@@ -75,8 +75,19 @@ def _icon_orb(x, y, ink):
     ])
 
 
+def _icon_compass(x, y, ink):
+    cx, cy = x + 20, y + 20
+    return "".join([
+        A.stroke(A.wobbly_circle_d(cx, cy, 14, seed=15, irregular=0.04), ink, 1.9),
+        A.fill_path(f"M {cx+9} {cy-10} l -5 14 -8 -8 Z", PALETTE["red"]),
+        A.fill_path(f"M {cx-9} {cy+10} l 5 -14 8 8 Z", PALETTE["roxy"]),
+        f'<circle cx="{cx}" cy="{cy}" r="2" fill="{PALETTE["paper"]}"/>',
+        A.sparkle(cx + 12, cy - 12, 4, seed=15, dur=3.5),
+    ])
+
+
 _ICONS = {"quill": _icon_quill, "grimoire": _icon_grimoire,
-          "chest": _icon_chest, "orb": _icon_orb}
+          "chest": _icon_chest, "compass": _icon_compass, "orb": _icon_orb}
 
 
 # ============================================================== 章节标题 ==
@@ -88,13 +99,13 @@ def section_header(zh, en, icon, theme):
     y0 = 34  # 内容顶
     body = [_ICONS[icon](8, y0 - 6, t["ink"])]
     tx = 56
-    body.append(A.text(tx, y0 + 24, zh, 27, color=t["ink"], weight="bold",
+    body.append(A.text(tx, y0 + 24, zh, 32, color=t["ink"], weight="bold",
                        anchor="start", spacing="2"))
-    zw = A.text_w(zh, 27, spacing=2)
+    zw = A.text_w(zh, 32, spacing=2)
     ex = tx + zw + 14
-    body.append(A.text(ex, y0 + 23, en, 12.5, color=t["soft"], anchor="start",
+    body.append(A.text(ex, y0 + 23, en, 14, color=t["soft"], anchor="start",
                        spacing="2.5", opacity=0.95))
-    ew = A.text_w(en, 12.5, spacing=2.5)
+    ew = A.text_w(en, 14, spacing=2.5)
     lx = ex + ew + 22
     body.append(A.fade_line(lx, y0 + 18, W - 8, t["line"], w=1.4, opacity=0.9,
                             seed=_seed(zh), amp=1.0, fade_out=0.45))
@@ -128,7 +139,7 @@ def focus_tags(theme):
                      title=" · ".join(FOCUS_TAGS), grain=False)
 
 
-# ============================================================ 技术栈面板 ==
+# ============================================================ 能力图谱 ==
 
 def _doodle_chipset(cx, cy):
     """芯片：方体 + 引脚 + 核心星。"""
@@ -183,53 +194,39 @@ def _doodle_potion(cx, cy):
     return "".join(p)
 
 
+def _doodle_eye(cx, cy):
+    return "".join([
+        A.stroke(f"M {cx-17} {cy} q 17 -21 34 0 q -17 21 -34 0 Z", PALETTE["ink"], 1.9),
+        A.fill_path(A.wobbly_circle_d(cx, cy, 6.5, seed=13), PALETTE["grass_deep"], 0.8),
+        A.sparkle(cx + 2, cy - 2, 3.5, color="#fff", seed=16, dur=3.6),
+    ])
+
+
 def stack_panel():
-    W = 1000
-    col_w, gap, x0 = 300, 30, 20
-    doodles = [_doodle_chipset, _doodle_gear, _doodle_potion]
-    cols = []
-    max_bottom = 0
-    for gi, (gname, gcolor_key, items) in enumerate(STACK_GROUPS):
-        gcolor = PALETTE[gcolor_key]
-        gx = x0 + gi * (col_w + gap)
-        parts = [doodles[gi](gx + 26, 54)]
-        parts.append(A.text(gx + 52, 61, gname, 20, weight="bold",
-                            anchor="start"))
-        gw = A.text_w(gname, 20)
-        parts.append(A.stroke(A.wobbly_line(gx + 52, 71, gx + 52 + gw, 71,
-                                            seed=45 + gi, amp=1.1),
-                              gcolor, 2.2, opacity=0.85))
-        # 自适应宽度标签流式排布
-        cx, cy = gx + 4, 92
-        chip_h, hgap, vgap = 32, 9, 11
-        for i, item in enumerate(items):
-            w = A.text_w(item, 14.5) + 28
-            if cx + w > gx + col_w - 2:
-                cx, cy = gx + 4, cy + chip_h + vgap
-            svg, w = A.chip(cx, cy, item, 14.5, PALETTE["ink"], gcolor,
-                            seed=100 + gi * 10 + i, h=chip_h, pad=14,
-                            fill_opacity=0.5, tint_opacity=0.11,
-                            edge_opacity=0.55, sw=1.25)
-            parts.append(svg)
-            cx += w + hgap
-        max_bottom = max(max_bottom, cy + chip_h)
-        cols.append((gx, gcolor, gi, "".join(parts)))
-    H = int(max_bottom + 30)
+    W, row, icon_x = 1000, 58, 52
+    size, pad, gap = 19.5, 24, 17
+    H = row * len(STACK_GROUPS) + 36
+    doodles = [_doodle_chipset, _doodle_eye, _doodle_potion, _doodle_gear]
     body = [A.paper_bg(W, H, seed=6)]
-    for gx, gcolor, gi, svg in cols:
-        body.append(A.watercolor_blob(gx + col_w / 2, H / 2 + 10, 112, gcolor,
-                                      seed=41 + gi, opacity=0.06, layers=2))
-        body.append(svg)
-        body.append(A.sparkle(gx + col_w - 12, 40, 4.5, color=gcolor,
-                              seed=60 + gi, delay=gi * 0.9))
-    # 列间细分隔线
-    for gi in range(1, 3):
-        sx = x0 + gi * (col_w + gap) - gap / 2
-        body.append(A.stroke(A.wobbly_line(sx, 44, sx, H - 40, seed=80 + gi,
-                                           amp=1.0),
-                             PALETTE["ink"], 1.0, opacity=0.16))
+    body.append(A.stroke(A.wobbly_line(262, 26, 262, H - 26, seed=80, amp=1.1),
+                         PALETTE["ink"], 1.3, opacity=0.22))
+    for gi, (label, color, items) in enumerate(STACK_GROUPS):
+        accent = PALETTE[color]
+        y = 47 + gi * row
+        body.append(A.watercolor_blob(icon_x, y, 28, accent, seed=41 + gi,
+                                      opacity=0.12, layers=2))
+        body.append(doodles[gi](icon_x, y))
+        body.append(A.text(icon_x + 35, y + 7, label, 21, weight="bold", anchor="start"))
+        x, top = 292, y - 19
+        for i, item in enumerate(items):
+            svg, w = A.chip(x, top, item, size, PALETTE["ink"], accent,
+                            seed=100 + gi * 10 + i, h=38, pad=pad,
+                            fill_opacity=0.5, tint_opacity=0.12,
+                            edge_opacity=0.45, sw=1.25)
+            body.append(svg)
+            x += w + gap
     return A.svg_doc(W, H, "".join(body), font_b64=FONT_M,
-                     title="tech stack", grain=(4, 4, W - 8, H - 8, 14))
+                     title="能力图谱", grain=(4, 4, W - 8, H - 8, 14))
 
 
 # ============================================================== 项目卡片 ==
@@ -294,68 +291,95 @@ def _doodle_usb_debugger(cx, cy):
     return "".join(p)
 
 
-def _doodle_terminal(cx, cy):
-    p = [A.stroke(A.wobbly_rect_d(cx - 26, cy - 19, 52, 38, seed=9, amp=1.0),
-                  PALETTE["ink"], 2.0),
-         A.stroke(f"M {cx - 26} {cy - 10} L {cx + 26} {cy - 10}",
-                  PALETTE["ink"], 1.3, opacity=0.6)]
-    for i, col in enumerate((PALETTE["red"], PALETTE["gold"],
-                             PALETTE["grass"])):
-        p.append(f'<circle cx="{cx - 20 + i * 7}" cy="{cy - 14.5}" r="2" '
-                 f'fill="{col}"/>')
-    p.append(A.text(cx - 20, cy + 3, ">_", 12, color=PALETTE["grass_deep"],
-                    anchor="start", weight="bold"))
-    p.append(f'<rect x="{cx - 4}" y="{cy - 4}" width="6" height="9" '
-             f'fill="{PALETTE["grass_deep"]}" opacity="0.85">'
-             f'<animate attributeName="opacity" values="0.85;0;0.85" '
-             f'dur="1.4s" repeatCount="indefinite"/></rect>')
-    p.append(A.stroke(f"M {cx - 20} {cy + 12} L {cx + 2} {cy + 12}",
-                      PALETTE["ink"], 1.2, opacity=0.4))
+def _doodle_keyboard(cx, cy):
+    """键盘上方的语音波形和闪光。"""
+    ink, gold = PALETTE["ink"], PALETTE["gold"]
+    keys = A.wobbly_rounded_rect_d(cx - 26, cy - 3, 52, 25, 4, seed=9, amp=0.6)
+    p = [A.fill_path(keys, PALETTE["white"], 0.7), A.stroke(keys, ink, 1.9)]
+    for row in range(2):
+        for col in range(7 - row):
+            x = cx - 18 + col * 6 + row * 3
+            y = cy + 3 + row * 6
+            p.append(A.stroke(f"M {x-1} {y} h 2", ink, 2.3, opacity=0.85))
+    p.append(A.stroke(f"M {cx-10} {cy+16} h 20", gold, 3.2))
+    for i, h in enumerate((3, 6, 10, 5, 8, 3)):
+        x = cx - 18 + i * 6
+        p.append(A.stroke(f"M {x} {cy-16-h} v {2*h}", PALETTE["roxy"], 2.6))
+    p.append(A.sparkle(cx + 19, cy - 19, 5.5, color=gold, seed=18, dur=2.8))
     return "".join(p)
 
 
-def project_card(spec, accent):
-    """竖版卡：图案在上、文字在下，1/3 宽度下文字仍可读。"""
-    W, H = 320, 236
+def project_card(spec):
+    """竖版卡：图案在上、单句定位在下，三张并排。"""
+    W, H = 320, 222
     cx = W / 2
+    accent = PALETTE[spec["accent"]]
     body = [A.paper_bg(W, H, rx=14, seed=7, sw=1.7)]
-    body.append(A.watercolor_blob(cx, 71, 48, accent, seed=21, opacity=0.08))
-    body.append(f'<circle cx="{cx}" cy="71" r="45" fill="none" '
+    body.append(A.watercolor_blob(cx, 68, 46, accent, seed=21, opacity=0.08))
+    body.append(f'<circle cx="{cx}" cy="68" r="43" fill="none" '
                 f'stroke="{accent}" stroke-width="0.7" opacity="0.25"/>')
-    body.append(A.stroke(f"M {cx - 49} 75 A 49 49 0 0 1 {cx - 13} 24 "
-                         f"M {cx + 49} 67 A 49 49 0 0 1 {cx + 13} 118",
+    body.append(A.stroke(f"M {cx - 47} 72 A 47 47 0 0 1 {cx - 12} 23 "
+                         f"M {cx + 47} 64 A 47 47 0 0 1 {cx + 12} 113",
                          accent, 1.1, opacity=0.4))
-    for dx, dy in [(-44, -24), (44, 24)]:
-        body.append(A.fill_path(f"M {cx+dx} {71+dy-3} l 3 3 -3 3 -3 -3 Z",
+    for dx, dy in [(-42, -23), (42, 23)]:
+        body.append(A.fill_path(f"M {cx+dx} {68+dy-3} l 3 3 -3 3 -3 -3 Z",
                                 PALETTE["gold"], 0.7))
     doodle = {"dashboard": _doodle_dashboard, "usb_debugger": _doodle_usb_debugger,
-              "terminal": _doodle_terminal}[spec["doodle"]]
-    body.append(f'<g transform="translate({cx} 71) scale(1.25)">'
+              "keyboard": _doodle_keyboard}[spec["doodle"]]
+    body.append(f'<g transform="translate({cx} 68) scale(1.22)">'
                 f'{doodle(0, 0)}</g>')
-    body.append(A.text(cx, 138, spec["repo"], 21, weight="bold"))
-    tw = A.text_w(spec["repo"], 21)
-    body.append(A.stroke(A.wobbly_line(cx - tw / 2, 148, cx + tw / 2, 148,
+    body.append(A.text(cx, 134, spec["name"], 24, weight="bold"))
+    tw = A.text_w(spec["name"], 24)
+    body.append(A.stroke(A.wobbly_line(cx - tw / 2, 144, cx + tw / 2, 144,
                                        seed=31, amp=1.0),
                          accent, 2.0, opacity=0.8))
-    body.append(A.text(cx, 172, spec["desc"], 15))
-    body.append(A.text(cx, 193, spec["desc2"], 12, color=PALETTE["ink_soft"]))
-    body.append(A.fade_line(39, 203, W - 39, accent, w=0.65, opacity=0.25,
+    body.append(A.text(cx, 173, spec["desc"], 16.5, color=PALETTE["ink"]))
+    body.append(A.fade_line(42, 190, W - 42, accent, w=0.65, opacity=0.25,
                             seed=30, fade_in=0.25, fade_out=0.25))
     # 语言徽章（居中）
     lcolor = LANG_COLORS.get(spec["lang"], PALETTE["ink_soft"])
-    lw = A.text_w(spec["lang"], 12)
+    lw = A.text_w(spec["lang"], 12.5)
     lx = cx - (lw + 12) / 2
-    body.append(f'<circle cx="{lx + 4}" cy="{H - 22}" r="4" fill="{lcolor}"/>')
-    body.append(A.text(lx + 12, H - 18, spec["lang"], 12,
+    body.append(f'<circle cx="{lx + 4}" cy="{H - 18}" r="4" fill="{lcolor}"/>')
+    body.append(A.text(lx + 12, H - 14, spec["lang"], 12.5,
                        color=PALETTE["ink_soft"], anchor="start"))
-    body.append(A.sparkle(W - 32, 34, 4.5, color=accent, seed=25, delay=0.8))
+    body.append(A.sparkle(W - 30, 32, 4.5, color=accent, seed=25, delay=0.8))
     # 右下角小箭头暗示可点
-    body.append(A.stroke(f"M {W - 40} {H - 26} L {W - 26} {H - 26} "
-                         f"M {W - 31} {H - 31} L {W - 26} {H - 26} "
-                         f"L {W - 31} {H - 21}", PALETTE["ink_soft"], 1.6,
-                         opacity=0.7))
+    body.append(A.stroke(f"M {W - 38} {H - 20} L {W - 25} {H - 20} "
+                         f"M {W - 30} {H - 25} L {W - 25} {H - 20} "
+                         f"L {W - 30} {H - 15}", PALETTE["ink_soft"], 1.5,
+                         opacity=0.68))
     return A.svg_doc(W, H, "".join(body), font_b64=FONT_M,
-                     title=spec["repo"], grain=(4, 4, W - 8, H - 8, 14))
+                     title=spec["name"], grain=(4, 4, W - 8, H - 8, 14))
+
+
+# ============================================================== 技术探索 ==
+
+def note_card(spec):
+    """通栏单行手绘书签条（静态 SVG）：左分类徽章 + 精炼标题 + 右侧性质标与箭头。"""
+    W, H = 1000, 58
+    accent = PALETTE[spec["accent"]]
+    seed = _seed(spec["slug"])
+    body = [A.paper_bg(W, H, rx=11, seed=seed, sw=1.45)]
+    body.append(A.watercolor_blob(78, H / 2, 28, accent, seed=seed + 3,
+                                  opacity=0.11, layers=2))
+    tag_svg, _ = A.chip(24, 13, spec["tag"], 15, PALETTE["ink"], accent,
+                        seed=seed + 11, h=32, pad=18,
+                        fill_opacity=0.55, tint_opacity=0.16,
+                        edge_opacity=0.6, sw=1.2)
+    body.append(tag_svg)
+    body.append(A.stroke(A.wobbly_line(152, 14, 152, H - 14, seed=seed + 17, amp=0.8),
+                         PALETTE["ink"], 1.1, opacity=0.2))
+    body.append(A.text(178, 36, spec["title"], 19.5, weight="bold", anchor="start"))
+    body.append(A.text(W - 64, 34, spec["kind"], 13.5, color=PALETTE["ink_soft"],
+                       anchor="end", opacity=0.85))
+    ax, ay = W - 34, H / 2
+    body.append(A.stroke(f"M {ax - 13} {ay} L {ax} {ay} "
+                         f"M {ax - 5.5} {ay - 5.5} L {ax} {ay} L {ax - 5.5} {ay + 5.5}",
+                         accent, 1.7, opacity=0.82))
+    return A.svg_doc(W, H, "".join(body), font_b64=FONT_M,
+                     title=f"{spec['tag']} · {spec['title']}",
+                     grain=(4, 4, W - 8, H - 8, 11))
 
 
 # ================================================================== 页脚 ==
@@ -518,7 +542,6 @@ def build_assets(font_b64):
     """统一生成静态资源，供 CLI 与回归测试共用。"""
     global FONT_M
     FONT_M = font_b64
-    accents = [PALETTE["roxy"], PALETTE["grass_deep"], PALETTE["gold"]]
     outputs = {
         "stack-panel.svg": stack_panel(),
         "footer.svg": footer(),
@@ -530,8 +553,10 @@ def build_assets(font_b64):
         for slug, zh, en, icon in SECTIONS:
             outputs[f"h-{slug}-{theme}.svg"] = section_header(zh, en, icon, theme)
         outputs[f"tags-{theme}.svg"] = focus_tags(theme)
-    for i, spec in enumerate(PROJECT_CARDS):
-        outputs[f"card-{spec['slug']}.svg"] = project_card(spec, accents[i])
+    for spec in PROJECT_CARDS:
+        outputs[f"card-{spec['slug']}.svg"] = project_card(spec)
+    for spec in NOTE_CARDS:
+        outputs[f"note-{spec['slug']}.svg"] = note_card(spec)
     return outputs
 
 

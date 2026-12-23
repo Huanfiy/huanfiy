@@ -31,7 +31,7 @@ class PlaybackTests(unittest.TestCase):
         expected = {
             p.stem
             for p in (ROOT / "assets").glob("*.svg")
-            if not p.stem.startswith(("hero-", "stats-", "tags-"))
+            if not p.stem.startswith(("hero-", "stats-", "tags-", "note-"))
         }
         self.assertEqual(
             published,

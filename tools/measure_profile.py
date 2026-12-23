@@ -89,15 +89,18 @@ def measure(args):
             js('document.querySelector("article").scrollIntoView({block:"end"}); true')
             time.sleep(2)
             js("window.scrollTo(0,0); true")
+            readme = Path(__file__).resolve().parents[1] / 'README.md'
+            count = readme.read_text(encoding='utf-8').count('<img ')
             for _ in range(60):
                 ok = js(
-                    'document.querySelectorAll("article img").length===13 && [...document.querySelectorAll("article img")].every(e=>e.complete&&e.naturalWidth>0)'
+                    f'document.querySelectorAll("article img").length==={count} && '
+                    '[...document.querySelectorAll("article img")].every(e=>e.complete&&e.naturalWidth>0)'
                 )
                 if ok:
                     break
                 time.sleep(1)
             if not ok:
-                raise RuntimeError("not all 13 README images loaded")
+                raise RuntimeError(f"not all {count} README images loaded")
             detail = json.loads(
                 js(
                     'JSON.stringify([...document.querySelectorAll("article img")].map(e=>({source:e.dataset.canonicalSrc||e.currentSrc,width:e.naturalWidth})))'
@@ -130,11 +133,11 @@ def measure(args):
                         pass
                 return times
 
-            for label, idx in [("top", None), ("projects", 5), ("stats-footer", 10)]:
+            for label, section in [("top", None), ("projects", "works"), ("stats-footer", "stats")]:
                 js(
                     "window.scrollTo(0,0);true"
-                    if idx is None
-                    else f'document.querySelectorAll("article img")[{idx}].scrollIntoView();true'
+                    if section is None
+                    else f'document.querySelector(\'article img[src*="/h-{section}-"]\').scrollIntoView();true'
                 )
                 time.sleep(4)
                 vals = []

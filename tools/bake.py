@@ -23,9 +23,9 @@ PHASES = ("dawn", "day", "dusk", "night")
 def sources():
     font = (ROOT / "tools/fonts/wenkai-medium.b64").read_text().strip()
     for phase in PHASES:
-        yield "hero-" + phase, cards.build_hero(phase, font), 24, 24
+        yield "hero-" + phase, cards.build_hero(phase, font), 18, 24
     for p in sorted(ASSETS.glob("*.svg")):
-        if p.stem.startswith(("tags-", "stats-", "hero-")):
+        if p.stem.startswith(("tags-", "stats-", "hero-", "note-")):
             continue
         # Slow decorative details need fewer samples than the full-width scene.
         fps, seconds = (

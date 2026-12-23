@@ -71,18 +71,6 @@ def fetch_stats():
     repos = _get(f"{api}/users/{USER}/repos?per_page=100&type=owner")
 
     stars = sum(r["stargazers_count"] for r in repos)
-    # 按非 fork 仓库的主语言计数（字节统计会被 vendored SDK/BSP 扭曲）；
-    # 白名单里的 fork 属于长期主力维护项目，一并计入
-    include_forks = {"VocoType-linux"}
-    lang_count = {}
-    for r in repos:
-        if (r["fork"] and r["name"] not in include_forks) \
-                or not r.get("language"):
-            continue
-        lang_count[r["language"]] = lang_count.get(r["language"], 0) + 1
-    total = sum(lang_count.values()) or 1
-    langs = sorted(lang_count.items(), key=lambda kv: -kv[1])[:5]
-    langs = [(k, round(v * 100.0 / total, 1)) for k, v in langs]
 
     created = datetime.strptime(user["created_at"],
                                 "%Y-%m-%dT%H:%M:%SZ").replace(
@@ -99,13 +87,13 @@ def fetch_stats():
     return {
         "login": USER,
         "name": user.get("name") or USER,
-        "motto": user.get("bio") or HERO_MOTTO,
+        # 统计卡左栏宽度固定，始终使用短座右铭，避免与 GitHub 英文 Bio 冲突溢出
+        "motto": HERO_MOTTO,
         "avatar_b64": avatar_b64,
         "repos": user["public_repos"],
         "stars": stars,
         "followers": user["followers"],
         "years": years,
-        "langs": langs,
         "updated": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
     }
 
