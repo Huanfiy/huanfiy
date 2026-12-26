@@ -2,12 +2,15 @@
 
 import struct
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import build_pages
 import cards
 import stat_playback as sp
 
@@ -74,3 +77,19 @@ class PlaybackTests(unittest.TestCase):
                 self.assertEqual(len(clocks), len(list(root.iter(sp.NS + tag))))
                 self.assertTrue(all(n.get("calcMode") == "discrete" for n in clocks))
             self.assertFalse(sp.layers(lite)[1])
+
+    def test_build_pages_site(self):
+        for hour, expected in ((4, "night"), (5, "dawn"), (8, "day"), (17, "dusk"), (20, "night")):
+            ts = datetime(2026, 12, 27, hour, 5, tzinfo=build_pages.TZ)
+            self.assertEqual(build_pages.hero_phase(ts), expected)
+
+        ts = datetime(2026, 12, 27, 17, 5, tzinfo=build_pages.TZ)
+        with tempfile.TemporaryDirectory() as tmp:
+            phase, _ = build_pages.build_site(tmp, now=ts, stats=cards.SAMPLE_STATS)
+            self.assertEqual(phase, "dusk")
+            out = Path(tmp)
+            self.assertEqual((out / "hero.webp").read_bytes(), (OUT / "hero-dusk.webp").read_bytes())
+            svg = (out / "stats-lite.svg").read_text(encoding="utf-8")
+            self.assertEqual(ET.fromstring(svg).tag, sp.NS + "svg")
+            self.assertFalse(sp.layers(svg)[1])
+            self.assertTrue((out / ".nojekyll").is_file())

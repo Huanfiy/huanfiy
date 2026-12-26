@@ -1,0 +1,42 @@
+name: Publish Profile Cards
+
+on:
+  schedule:
+    # 北京时间 05:05(dawn) / 08:05(day) / 17:05(dusk) / 20:05(night)，避开整点高峰
+    - cron: "5 0,9,12,21 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "assets/playback/hero-*.webp"
+      - "assets/playback/stats-tiles.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Pages assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/build_pages.py --out _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

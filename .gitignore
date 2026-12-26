@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
+_site/
 tools/fonts/*.woff2
 tools/fonts/*.chars.txt
