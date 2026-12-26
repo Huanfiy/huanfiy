@@ -93,3 +93,7 @@ class PlaybackTests(unittest.TestCase):
             self.assertEqual(ET.fromstring(svg).tag, sp.NS + "svg")
             self.assertFalse(sp.layers(svg)[1])
             self.assertTrue((out / ".nojekyll").is_file())
+            self.assertTrue((out / "assets/playback/stack-panel.webp").is_file())
+            self.assertTrue((out / "assets/playback/footer.webp").is_file())
+            self.assertTrue((out / "assets/note-itof.svg").is_file())
+            self.assertFalse((out / "assets/playback/hero-day.webp").exists())

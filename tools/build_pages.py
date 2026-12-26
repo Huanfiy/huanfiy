@@ -25,7 +25,8 @@ from content import HERO_MOTTO  # noqa: E402
 
 TZ = timezone(timedelta(hours=8))
 FONT_PATH = TOOLS / "fonts" / "wenkai-medium.b64"
-PLAYBACK_DIR = ROOT / "assets" / "playback"
+ASSETS_DIR = ROOT / "assets"
+PLAYBACK_DIR = ASSETS_DIR / "playback"
 
 
 def hero_phase(now=None):
@@ -82,12 +83,29 @@ def fetch_stats(user="Huanfiy", token=None, now=None):
     }
 
 
+def copy_static_assets(out):
+    assets_out = out / "assets"
+    playback_out = assets_out / "playback"
+    playback_out.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for src in sorted(ASSETS_DIR.glob("*.svg")):
+        shutil.copyfile(src, assets_out / src.name)
+        count += 1
+    for src in sorted(PLAYBACK_DIR.glob("*.webp")):
+        if src.name.startswith("hero-") or src.name == "fallback-art.webp":
+            continue
+        shutil.copyfile(src, playback_out / src.name)
+        count += 1
+    return count
+
+
 def build_site(out_dir, *, user="Huanfiy", token=None, now=None, stats=None):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
     phase = hero_phase(now)
     shutil.copyfile(PLAYBACK_DIR / f"hero-{phase}.webp", out / "hero.webp")
+    copy_static_assets(out)
 
     data = stats if stats is not None else fetch_stats(user, token=token, now=now)
     font_b64 = FONT_PATH.read_text(encoding="utf-8").strip()

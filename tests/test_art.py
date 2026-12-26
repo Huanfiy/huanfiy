@@ -96,7 +96,10 @@ class ArtworkTests(unittest.TestCase):
 
     def test_readme_local_images_exist(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        images = re.findall(r'(?:src|srcset)="(\./[^\"]+)"', readme)
+        images = re.findall(
+            r'(?:src|srcset)="(?:\./|https://huanfiy\.github\.io/huanfiy/)(assets/[^\"]+)"',
+            readme,
+        )
         self.assertTrue(images)
         for src in images:
             with self.subTest(src=src):

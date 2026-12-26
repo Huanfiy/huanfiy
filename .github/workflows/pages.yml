@@ -8,8 +8,7 @@ on:
     branches: [main]
     paths:
       - "tools/**"
-      - "assets/playback/hero-*.webp"
-      - "assets/playback/stats-tiles.json"
+      - "assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

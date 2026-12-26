@@ -137,7 +137,7 @@ def measure(args):
                 js(
                     "window.scrollTo(0,0);true"
                     if section is None
-                    else f'document.querySelector(\'article img[src*="/h-{section}-"]\').scrollIntoView();true'
+                    else f'document.querySelector(\'article img[src*="/h-{section}-"], article img[data-canonical-src*="/h-{section}-"]\').scrollIntoView();true'
                 )
                 time.sleep(4)
                 vals = []
