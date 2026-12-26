@@ -1,8 +1,8 @@
-<!-- SVG 源码：tools/artlib.py、tools/cards.py、tools/genart.py；生成与部署方式见 server/README.md -->
-<!-- 横幅由 huanfly.com 按时段选择预渲染动画：随北京时间在黎明/白天/黄昏/夜晚间切换 -->
+<!-- SVG 源码：tools/artlib.py、tools/cards.py、tools/genart.py；动态资产由 .github/workflows/pages.yml 发布至 GitHub Pages -->
+<!-- 横幅由 GitHub Actions 按北京时间定时切换预渲染动画（黎明/白天/黄昏/夜晚） -->
 <p align="center">
   <a href="https://huanfly.com">
-    <img src="https://huanfly.com/gh/hero.webp?v=2" width="100%" alt="Huanfly — 浮岛小屋、远山与溪流组成的手绘异世界，随北京时间昼夜流转" />
+    <img src="https://huanfiy.github.io/huanfiy/hero.webp" width="100%" alt="Huanfly — 浮岛小屋、远山与溪流组成的手绘异世界，随北京时间昼夜流转" />
   </a>
 </p>
 
@@ -58,7 +58,7 @@
   <img src="./assets/playback/h-stats-light.webp" width="100%" alt="冒险档案 · Adventure Profile" />
 </picture>
 
-<img src="https://huanfly.com/gh/stats-lite.svg" width="100%" alt="GitHub 实时统计：公开仓库、获星、关注者与冒险年数" />
+<img src="https://huanfiy.github.io/huanfiy/stats-lite.svg" width="100%" alt="GitHub 实时统计：公开仓库、获星、关注者与冒险年数" />
 
 <br />
 
@@ -66,6 +66,6 @@
 
 <p align="center">
   <sub>
-    插画为原创手绘风 SVG，随北京时间昼夜流转 · 文字使用 <a href="https://github.com/lxgw/LxgwWenKai">霞鹜文楷</a> · 动态卡片由 <a href="https://huanfly.com">huanfly.com</a> 提供
+    插画为原创手绘风 SVG，随北京时间昼夜流转 · 文字使用 <a href="https://github.com/lxgw/LxgwWenKai">霞鹜文楷</a> · 动态卡片由 GitHub Actions 自动更新
   </sub>
 </p>
