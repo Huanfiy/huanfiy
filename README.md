@@ -30,7 +30,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Huanfiy/ailink"><img src="https://huanfiy.github.io/huanfiy/assets/playback/card-ailink.webp" width="32%" alt="ailink：实现 AI 自动化开发全闭环" /></a>
+  <a href="https://github.com/Huanfiy/ailink-sw-v2"><img src="https://huanfiy.github.io/huanfiy/assets/playback/card-ailink.webp" width="32%" alt="ailink：实现 AI 自动化开发全闭环" /></a>
   <a href="https://huanfly.com/blog.html#post=posts%2Faime_offline_ime.md"><img src="https://huanfiy.github.io/huanfiy/assets/playback/card-aime.webp" width="32%" alt="Aime：离线中文输入法，即时解码与本地模型异步重排。查看架构和交互演示" /></a>
   <a href="https://github.com/Huanfiy/ai-usage"><img src="https://huanfiy.github.io/huanfiy/assets/playback/card-ai-usage.webp" width="32%" alt="ai-usage：一处看清多台机器的 AI 用量，本地采集、估算费用、不传对话" /></a>
 </p>
